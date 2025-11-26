@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List of Gift</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1 class="animate-text">Ini Hadiah Spesial Untukmu ❤️</h1>
+
+        <p class="animate-subtext">
+            Pilih salah satu hadiah berikut untuk membuka kejutan 🎁
+        </p>
+
+        <div class="gift-menu">
+            <div class="gift-item" onclick="openMemory()">
+                <img src="assets/img/memory.png">
+                <p>Memory</p>
+            </div>
+
+            <div class="gift-item" onclick="openSurat()">
+                <img src="assets/img/surat.png">
+                <p>Surat</p>
+            </div>
+
+            <div class="gift-item" onclick="openHadiah()">
+                <img src="assets/img/hadiah.png">
+                <p>Hadiah</p>
+            </div>
+        </div>
+
+        <!-- BACK BUTTON DI BAGIAN BAWAH -->
+        <div class="back-wrapper">
+            <img src="assets/img/back.svg" onclick="goToIndex()" class="btn-back" alt="Back">
+        </div>
+
+    </div>
+
+</body>
+</html>

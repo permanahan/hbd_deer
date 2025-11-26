@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Salma</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+    <!-- Confetti -->
+    <canvas id="confettiCanvas"></canvas>
+    <audio id="bgMusic" src="assets/audio/hbd.mp3" autoplay loop></audio>
+
+    <div class="container">
+
+        <h1 class="animate-text">Happy Birthday My Deer!</h1>
+        <p class="animate-subtext">
+            Salma's Birthday 27/11/2025, Yuk buka hadiahnya, tinggal di klik aja 💝
+        </p>
+
+        <img src="assets/img/cake.png" class="extra-image" />
+
+        <div class="buttons">
+            <button onclick="goToGift()" class="btn">Buka Hadiah</button>
+            <button onclick="showWarning()" class="btn btn-no">Gamau</button>
+        </div>
+
+    </div>
+</body>
+</html>

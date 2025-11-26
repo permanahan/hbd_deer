@@ -1,0 +1,370 @@
+/* ============================
+   GLOBAL PAGE TRANSITION
+============================ */
+
+body {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+body.page-loaded {
+    opacity: 1;
+}
+
+body.page-exit {
+    opacity: 0;
+}
+
+/* FONT */
+@font-face {
+    font-family: 'Core Bandi Face';
+    src: url('../assets/fonts/corebandiface.ttf');
+}
+
+/* BODY */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffd7e8;
+    font-family: 'Core Bandi Face', sans-serif;
+    text-align: center;
+}
+
+/* HEADINGS */
+h1 {
+    font-size: 60px;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    color: #0b57b3 !important;
+}
+
+p {
+    font-size: 20px;
+    margin-top: 0;
+    color: #0b57b3 !important;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    margin: 20px;
+    padding: 10px 25px;
+    border: 2px solid #0b57b3;
+    border-radius: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0b57b3;
+    color: white;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    h1 { font-size: 38px; margin-top: 40px; }
+    p { font-size: 16px; }
+    .btn { font-size: 18px; padding: 8px 18px; }
+    .gift-options img { width: 100px; margin: 10px; }
+    .gift-options { flex-wrap: wrap; }
+}
+
+/* PAGE TRANSITION */
+.fade {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+.fade.show {
+    opacity: 1;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: red;
+    position: absolute;
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -10px;
+    left: 0;
+}
+
+.heart::after {
+    left: -10px;
+    top: 0;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-150vh) rotate(45deg); /* Gerak LURUS ke atas */
+        opacity: 0;
+    }
+}
+
+/* SPARKLES */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkleFloat 3s linear infinite;
+    opacity: 0.7;
+    box-shadow: 0 0 8px white;
+}
+
+@keyframes sparkleFloat {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) scale(0.2); opacity: 0; }
+}
+
+/* CONFETTI CANVAS */
+#confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events:none;
+}
+
+/* TEXT ANIMATIONS */
+.animate-text {
+    animation: fadeInDown 1s ease forwards;
+    opacity: 0;
+}
+
+.animate-subtext {
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* EXTRA IMAGE */
+.extra-image {
+    width: 200px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+
+/* --- TAMPILAN NORMAL (LAPTOP) --- */
+.gift-menu {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    
+    /* Tambahan Penting: Izinkan turun ke bawah jika tidak muat */
+    flex-wrap: wrap; 
+}
+
+.gift-item img {
+    width: 170px; /* Ukuran asli */
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+    transition: 0.3s;
+}
+
+/* --- TAMPILAN HP (RESPONSIF) --- */
+@media (max-width: 600px) {
+    /* Perbaikan 1: Gunakan nama class yang BENAR (.gift-menu) */
+    .gift-menu {
+        flex-direction: column; /* Susun Vertikal (Atas ke Bawah) */
+        align-items: center;    /* Rata tengah */
+        gap: 20px;              /* Jarak antar item */
+    }
+
+    /* Perbaikan 2: Kecilkan gambar agar tidak menuhin layar */
+    .gift-item img {
+        width: 120px; 
+    }
+}
+
+.gift-item:hover img {
+    transform: scale(1.06);
+}
+
+/* ============================
+   TOMBOL BACK (TIDAK MELAYANG)
+============================ */
+
+/* CONTAINER: Memastikan tombol berada di tengah */
+.back-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 20px 0 30px; /* Tambah padding bawah agar ada ruang */
+}
+
+/* TOMBOL BACK - Ukuran Default (Desktop/Laptop) */
+.btn-back {
+    /* Ukuran di Desktop */
+    width: 150px !important;  
+    height: 150px !important;
+    
+    cursor: pointer;
+    transition: 0.25s ease;
+    object-fit: contain;
+    filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.25));
+}
+
+.btn-back:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.35));
+}
+
+/* --- KHUSUS TAMPILAN HP (RESPONSIVE) --- */
+@media (max-width: 600px) {
+    
+    /* Tombol diperbesar agar nyaman diklik dengan jempol */
+    .btn-back {
+        width: 80px !important; /* Diperbesar dari 38px ke 50px */
+        height: 80px !important;
+    }
+    
+    /* Kurangi padding di HP */
+    .back-wrapper {
+        padding: 15px 0 25px; 
+    }
+}
+
+/* ============================
+   FULLSCREEN IMAGE HADIAH
+============================ */
+.hadiah-full-container,
+.letter-full-container {
+    width: 100vw;
+    overflow-y: auto; /* bisa discroll */
+}
+
+/* GAMBAR SELALU PROPORSIONAL DAN TIDAK TERPOTONG */
+.hadiah-full-img,
+.letter-full-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ============================
+   TOMBOL BACK MENEMPEL BAWAH
+============================ */
+.back-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 15px;   /* kecil agar tidak jauh dari gambar */
+}
+
+/* TOMBOL BACK */
+.btn-back {
+    width: 55px;
+    height: 55px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    filter: drop-shadow(0px 3px 5px rgba(0,0,0,0.3));
+}
+
+.btn-back:hover {
+    transform: scale(1.08);
+}
+
+/* ============================
+   RESPONSIVE HP
+============================ */
+@media (max-width: 480px) {
+    .btn-back {
+        width: 42px;
+        height: 42px;
+    }
+
+    .back-wrapper {
+        padding: 8px 0 12px; /* kecil untuk HP */
+    }
+}
+
+/* ============================
+   MEMORY FLOATING IMAGES
+============================ */
+.memory-photo {
+    position: absolute;
+    border-radius: 10px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+    opacity: 0;
+    animation: floatMemory 8s ease-in-out forwards;
+}
+
+@keyframes floatMemory {
+    0% {
+        transform: translateY(50px) scale(0.95);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-130vh) scale(1.05);
+        opacity: 0;
+    }
+
+
+}
+
+.memory-wrapper {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Polaroid style */
+.memory-item {
+    position: absolute;
+    width: 200px;
+    padding: 12px 12px 25px; /* polaroid bottom thicker */
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease;
+}
+
+/* floating animation */
+@keyframes float {
+    0%   { transform: translateY(0px)    rotate(var(--rot)); }
+    50%  { transform: translateY(-35px)  rotate(calc(var(--rot) + 3deg)); }
+    100% { transform: translateY(0px)    rotate(var(--rot)); }
+}
+
+.floating {
+    animation: float 5s ease-in-out infinite;
+}
